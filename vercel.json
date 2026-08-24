@@ -1,4 +1,17 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/press",
+      "destination": "https://tools.xiaoerai.xyz/press",
+      "permanent": true
+    },
+    {
+      "source": "/speaking",
+      "destination": "https://tools.xiaoerai.xyz/speaking",
+      "permanent": true
+    }
+  ]
 }
