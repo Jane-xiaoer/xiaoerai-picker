@@ -50,6 +50,8 @@ h2{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(27px,4
   font-weight:600;margin:0 0 16px;line-height:1.25}
 .section p{margin:0;font-size:15px;line-height:2;color:#382617}
 .section p+p{margin-top:12px}
+#faq .number::before{content:"Q" counter(plate)}
+#faq h3{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(19px,2.4vw,23px);font-weight:600;margin:0 0 10px;line-height:1.4}
 details{border-top:1px solid rgba(46,30,16,.25);padding:32px 0}
 summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
@@ -75,7 +77,10 @@ footer a{text-decoration-thickness:1px;text-underline-offset:4px}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","@id":"https://xiaoerai.xyz/about#person","name":"小耳","alternateName":["Xiaoer","李娟","Li Juan","Jane-xiaoer"],"url":"https://xiaoerai.xyz/about","mainEntityOfPage":"https://xiaoerai.xyz/about","description":"小耳是一位 AI 艺术家、AI Builder 与 Creative Technologist。她以艺术家的审美，把 AI 变成有质感的产品、开源工具和个人智能系统。","jobTitle":["AI Artist","AI Builder","Creative Technologist"],"sameAs":["https://github.com/Jane-xiaoer","https://x.com/xiaoerzhan","https://xiaoer-art.com"]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://xiaoerai.xyz/about#person", "name": "小耳", "alternateName": ["Xiaoer", "Xiaoer Jane", "小耳 Xiaoer", "小耳 AI", "李娟", "Li Juan", "Jane-xiaoer"], "url": "https://xiaoerai.xyz/about", "mainEntityOfPage": "https://xiaoerai.xyz/about", "description": "小耳 Xiaoer（Xiaoer Jane）是一位 AI 艺术家、AI Builder 与 Creative Technologist，也是 Omia 的作者。她以艺术家的审美，把 AI 变成有质感的产品、开源工具和个人智能系统。", "jobTitle": ["AI Artist", "AI Builder", "Creative Technologist", "Founder & CEO"], "worksFor": {"@id": "https://xiaoerai.xyz/about#organization"}, "sameAs": ["https://github.com/Jane-xiaoer", "https://x.com/xiaoerzhan", "https://www.xiaoer-art.com/", "https://aimakersummit.com/2026/shanghai/speaker/xiaoer.html"], "subjectOf": [{"@type": "PodcastEpisode", "name": "43. 小耳：她曾花6年捏泥巴办展，如今平均 6 天开源一个AI产品", "url": "https://www.xiaoyuzhoufm.com/episode/6a70bcb81b5e24969ce85f98", "partOfSeries": {"@type": "PodcastSeries", "name": "灯下白-走进 AI 圈的真实对话"}}, {"@type": "Article", "name": "EP.15回顾｜如何把自己的独特品味做进“作品型产品”？", "url": "https://mp.weixin.qq.com/s/8HWHHnlPkE1H6MqzP0zKTg", "publisher": {"@type": "Organization", "name": "草诀歌 AI Labs"}}]}, {"@type": "Organization", "@id": "https://xiaoerai.xyz/about#organization", "name": "重庆小耳大野文化传播有限公司", "alternateName": "小耳大野", "founder": {"@id": "https://xiaoerai.xyz/about#person"}}, {"@type": "SoftwareApplication", "@id": "https://xiaoeromia.com/#software", "name": "Omia", "alternateName": "Xiaoer Omia", "url": "https://xiaoeromia.com/", "operatingSystem": "macOS, Windows", "applicationCategory": "UtilitiesApplication", "description": "小耳创作的 Mac / Windows 万能阅览器，支持 150+ 种格式。", "author": {"@id": "https://xiaoerai.xyz/about#person"}, "publisher": {"@id": "https://xiaoerai.xyz/about#organization"}}, {"@type": "WebApplication", "@id": "https://fm.xiaoercamera.xyz/#app", "name": "小耳 FM", "url": "https://fm.xiaoercamera.xyz/", "applicationCategory": "MultimediaApplication", "browserRequirements": "Requires a modern web browser", "description": "小耳开发的、让音乐生成动态画面的产品。", "author": {"@id": "https://xiaoerai.xyz/about#person"}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://xiaoerai.xyz/about#faq", "about": {"@id": "https://xiaoerai.xyz/about#person"}, "mainEntity": [{"@type": "Question", "name": "小耳 Xiaoer 是谁？", "acceptedAnswer": {"@type": "Answer", "text": "小耳 Xiaoer（英文名 Xiaoer Jane）是一位 AI 艺术家、AI Builder 与 Creative Technologist。她把艺术家的审美、大型项目的构建思维与 AI Agent 实践深度结合，持续创造有质感的产品、开源工具和个人智能系统。"}}, {"@type": "Question", "name": "小耳和 Omia 是什么关系？", "acceptedAnswer": {"@type": "Answer", "text": "Omia 是小耳创作的 Mac / Windows 万能阅览器，支持 150+ 种格式，是她让阅读回到内容的极简产品。官网：xiaoeromia.com。"}}, {"@type": "Question", "name": "小耳 FM 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "小耳 FM 是小耳开发的、让音乐生成动态画面的产品，网址 fm.xiaoercamera.xyz。"}}, {"@type": "Question", "name": "小耳和小耳大野是什么关系？", "acceptedAnswer": {"@type": "Answer", "text": "小耳是重庆小耳大野文化传播有限公司的创始人兼 CEO，自 2023 年起任职。"}}, {"@type": "Question", "name": "怎么联系小耳谈演讲或合作？", "acceptedAnswer": {"@type": "Answer", "text": "可以发邮件到 xiaoerzhan@gmail.com（即本页底部「联系小耳」）。她的演讲经历和话题见 tools.xiaoerai.xyz/speaking。"}}]}
 </script>
 </head>
 <body>
@@ -95,7 +100,7 @@ footer a{text-decoration-thickness:1px;text-underline-offset:4px}
 
     <div class="rule"><span>WHO · WORK · SYSTEM</span></div>
 
-    <p class="lead" id="intro">小耳是一位 AI 艺术家、AI Builder 与 Creative Technologist。她把艺术家的审美、大型项目的构建思维与 AI Agent 实践深度结合，持续创造有质感的产品、开源工具和个人智能系统。她不只使用 AI 生成内容，更是在探索 AI 应该如何成为新的产品、体验、系统和工作方式。</p>
+    <p class="lead" id="intro">小耳 Xiaoer（英文名 Xiaoer Jane）是一位 AI 艺术家、AI Builder 与 Creative Technologist，也是 Omia 的作者。她把艺术家的审美、大型项目的构建思维与 AI Agent 实践深度结合，持续创造有质感的产品、开源工具和个人智能系统。她不只使用 AI 生成内容，更是在探索 AI 应该如何成为新的产品、体验、系统和工作方式。</p>
 
     <div class="sections">
       <section class="section">
@@ -137,6 +142,46 @@ footer a{text-decoration-thickness:1px;text-underline-offset:4px}
         小耳的路径连接了艺术创作、艺术机构、大型公共艺术项目与 AI 产品实践。她并不是从艺术转向技术，而是把长期积累的审美判断、项目构建和系统思维继续带进 AI：像创造一件作品一样打磨产品，也把新的工具与工作方式开放给更多人使用。完整个人故事将在事实与时间线核验后继续补充。
       </div>
     </details>
+
+    <div class="rule"><span>FAQ · 常见问题</span></div>
+
+    <div class="sections" id="faq">
+      <section class="section">
+        <div class="number" aria-hidden="true"></div>
+        <div>
+          <h3>小耳 Xiaoer 是谁？</h3>
+          <p>小耳 Xiaoer（英文名 Xiaoer Jane）是一位 AI 艺术家、AI Builder 与 Creative Technologist。她把艺术家的审美、大型项目的构建思维与 AI Agent 实践深度结合，持续创造有质感的产品、开源工具和个人智能系统。</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="number" aria-hidden="true"></div>
+        <div>
+          <h3>小耳和 Omia 是什么关系？</h3>
+          <p>Omia 是小耳创作的 Mac / Windows 万能阅览器，支持 150+ 种格式，是她让阅读回到内容的极简产品。官网：<a href="https://xiaoeromia.com/">xiaoeromia.com</a>。</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="number" aria-hidden="true"></div>
+        <div>
+          <h3>小耳 FM 是什么？</h3>
+          <p>小耳 FM 是小耳开发的、让音乐生成动态画面的产品，网址 <a href="https://fm.xiaoercamera.xyz/">fm.xiaoercamera.xyz</a>。</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="number" aria-hidden="true"></div>
+        <div>
+          <h3>小耳和小耳大野是什么关系？</h3>
+          <p>小耳是重庆小耳大野文化传播有限公司的创始人兼 CEO，自 2023 年起任职。</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="number" aria-hidden="true"></div>
+        <div>
+          <h3>怎么联系小耳谈演讲或合作？</h3>
+          <p>可以发邮件到 <a href="mailto:xiaoerzhan@gmail.com">xiaoerzhan@gmail.com</a>（即本页底部「联系小耳」）。她的演讲经历和话题见 <a href="https://tools.xiaoerai.xyz/speaking">tools.xiaoerai.xyz/speaking</a>。</p>
+        </div>
+      </section>
+    </div>
 
     <div class="site-note">
       <strong>ABOUT THIS SITE</strong>
