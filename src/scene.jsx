@@ -35,20 +35,11 @@ function Book({ onOpen }) {
         <span className="gc-name">{window.T.story[lang]} <span className="gc-arrow">↗</span></span>
       </div>
       <svg className="book-svg" viewBox="0 0 260 70">
-      <g filter="url(#wobble)">
-        {/* stacked books */}
-        <rect x="10" y="36" width="240" height="22" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="12" y="38" width="236" height="18" fill="url(#hatch1)" opacity=".4"/>
-        <rect x="6" y="18" width="220" height="18" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="8" y="20" width="216" height="14" fill="url(#hatch2)" opacity=".35"/>
-        <rect x="22" y="0" width="180" height="20" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="24" y="2" width="176" height="16" fill="url(#hatch1)" opacity=".3"/>
-        {/* spine details */}
-        <line x1="30" y1="8" x2="194" y2="8" stroke="#2e1e10" strokeWidth=".6"/>
-        <line x1="40" y1="12" x2="184" y2="12" stroke="#2e1e10" strokeWidth=".4" opacity=".6"/>
-        <line x1="20" y1="26" x2="210" y2="26" stroke="#2e1e10" strokeWidth=".6"/>
-        <line x1="20" y1="44" x2="248" y2="44" stroke="#2e1e10" strokeWidth=".6"/>
-      </g>
+        {/* stacked books: redrawn in the game-console engraving style (assets/desk/books.webp).
+            Bottom edge stays at y=58 like the old drawing so the stack sits on the desk exactly
+            where it did; the taller art overflows upward (svg overflow:visible). */}
+        <image href="assets/desk/books.webp" x="4" y="-46.6" width="236" height="104.6"
+               preserveAspectRatio="xMidYMax meet"/>
       </svg>
     </div>
   );
