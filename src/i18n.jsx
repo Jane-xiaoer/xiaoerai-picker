@@ -40,6 +40,9 @@
     worldMapName:    { zh: 'About Me', en: 'About Me' },
     story:       { zh: '关于小耳', en: 'About Xiaoer' },
     storyEyebrow:{ zh: '全 站 地 图', en: 'FULL MAP' },
+    game:        { zh: '我玩 AI 这四年 · 小游戏', en: 'My Four Years with AI · Mini Game' },
+    gameEyebrow: { zh: '像 素 横 版', en: 'PIXEL GAME' },
+    gameTag:     { zh: '点我玩游戏', en: 'play me' },
   };
 
   function LangToggle() {

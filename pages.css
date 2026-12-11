@@ -353,6 +353,60 @@
 .stage .plate-title h1{text-shadow:0 1px 10px rgba(245,237,216,.85),0 0 4px rgba(245,237,216,.9)}
 .stage .plate-title .fig,.stage .plate-title .eyebrow{text-shadow:0 0 8px rgba(245,237,216,.9)}
 
+/* ── 小游戏机：桌上的掌机 → game.xiaoerai.xyz（新标签）──
+   比杯子略高一点、放在桌面中段一进来就看得见；提醒点击只用两样安静的东西：
+   屏幕上柔和的呼吸光（只变透明度）+ 系在机身上的小纸签「点我玩游戏」。不放射、不星芒、不蹦。 */
+.gamebox{position:absolute;left:46%;bottom:calc(38% - 11px);width:var(--gb-w,112px);
+  transform:translateX(-50%);z-index:8;cursor:pointer;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+.gamebox-body{position:relative;display:block;width:100%;
+  transition:transform .5s cubic-bezier(.34,1.3,.4,1),filter .5s ease;
+  filter:drop-shadow(0 3px 4px rgba(30,18,6,.16))}
+/* 机身背后一圈暖色晕，和地球仪同一口气 */
+.gamebox-body::before{content:"";position:absolute;left:50%;top:32%;width:170%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(246,218,146,.62),rgba(246,218,146,0) 66%);
+  opacity:.14;animation:gameBreathe 4.5s ease-in-out infinite;transition:opacity .5s ease}
+.gamebox-img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+/* 屏幕上的柔光：中间人物区最多 .3（不洗掉线稿），光主要在屏幕四周，像背光屏：盖在屏幕那块（按图里屏幕位置 21%/14%，60%×32%） */
+.gamebox-glow{position:absolute;left:21%;top:14%;width:60%;height:32%;pointer-events:none;
+  border-radius:6%;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 72% 72% at 50% 52%,rgba(255,224,156,.3) 0%,rgba(255,224,156,.32) 40%,rgba(255,226,160,.95) 78%,rgba(255,226,160,0) 100%);
+  opacity:.2;animation:gameGlow 4.5s ease-in-out infinite}
+@keyframes gameGlow{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes gameBreathe{0%,100%{opacity:.16}50%{opacity:.62}}
+/* 小纸签：线头系在机身右侧下部，签子斜靠在桌上（属于链接，点签子也进游戏） */
+.gamebox-tag{position:absolute;left:calc(100% - 8px);bottom:2px;width:var(--gb-tag-w,112px);height:auto;
+  overflow:visible}
+.gamebox-tag-m{display:none}
+.gamebox-tag-text{font-family:'Noto Serif SC','Cormorant Garamond',serif;font-weight:700;font-size:14.5px;letter-spacing:.06em}
+html[lang="en"] .gamebox-tag-text{font-family:'Special Elite',monospace;font-weight:400;font-size:14px;letter-spacing:.1em}
+.gamebox-cap{margin-bottom:6px}
+.gamebox:hover .gamebox-body,.gamebox:focus-visible .gamebox-body{transform:translateY(-4px) rotate(-.6deg);
+  filter:drop-shadow(0 5px 6px rgba(30,18,6,.22))}
+.gamebox:hover .gamebox-body::before,.gamebox:focus-visible .gamebox-body::before{opacity:.8;animation:none}
+.gamebox:hover .gamebox-glow,.gamebox:focus-visible .gamebox-glow{opacity:.7;animation:none}
+.gamebox:hover .gamebox-cap,.gamebox:focus-visible .gamebox-cap{opacity:1}
+.gamebox:hover .gc-arrow,.gamebox:focus-visible .gc-arrow{opacity:.65}
+.gamebox:focus-visible{outline:1px dashed rgba(46,30,16,.55);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){
+  .gamebox-glow{animation:none;opacity:.5}
+  .gamebox-body::before{animation:none;opacity:.26}
+}
+/* 手机竖屏：站在杯子和灯座之间那块空桌面上（不挪别的物件），底边贴手机桌沿 --m-desk-top；
+   纸签换成垂挂版：线从机身右侧下部（和桌面端同一处）几乎竖直落下，签子受重力偏 5°；
+   签子整块挂在桌面上沿以下（以机身底边为锚，不随视口滑动，碰不到灯座），下沿离前板下沿 ≥10px */
+@media (max-width:700px) and (orientation:portrait){
+  .gamebox{--gb-w:60px;--gb-tag-w:96px;left:44%;bottom:calc(100% - var(--m-desk-top, 66.5%) - 10px)}
+  .gamebox-tag{display:none}
+  .gamebox-tag-m{display:block;position:absolute;left:calc(100% - 2px);bottom:-32px;width:83px;height:auto;overflow:visible}
+  .gamebox-tag-m .gamebox-tag-text{font-size:11.5px}
+  html[lang="en"] .gamebox-tag-m .gamebox-tag-text{font-size:10.5px}
+  .gamebox-cap{margin-bottom:5px}
+  .gamebox-cap .gc-eyebrow{font-size:7px;letter-spacing:.28em}
+  .gamebox-cap .gc-name{font-size:12px}
+}
+
 /* coffee mug = 纯装饰(无链接无标签,一直摆在桌上) */
 .mug{display:flex;align-items:flex-end;justify-content:center;z-index:4}
 .mug-svg{width:100%;display:block;overflow:visible}

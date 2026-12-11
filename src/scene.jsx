@@ -302,6 +302,60 @@ function HeroDesk({ onStory, onWorld }) {
   );
 }
 
+// GameConsole — a little handheld on the desk; opens the yearly pixel game in a new tab.
+// Art: Flow Nano Banana 3 with the desk objects as style ref, white keyed out (assets/desk/).
+// Invite-to-click, kept quiet: the screen breathes a soft warm glow (opacity only) and a
+// paper tag tied to it says 点我玩游戏. No rays, no bouncing.
+const GAME_URL = 'https://game.xiaoerai.xyz/';
+function GameConsole() {
+  const lang = window.useLang();
+  const T = window.T;
+  const ink = '#2e1e10';
+  return (
+    <a className="gamebox" href={GAME_URL} target="_blank" rel="noopener"
+       title={T.game[lang]} aria-label={T.game[lang]}>
+      <span className="book-cap gamebox-cap">
+        <span className="gc-eyebrow">{T.gameEyebrow[lang]}</span>
+        <span className="gc-name">{T.game[lang]} <span className="gc-arrow">↗</span></span>
+      </span>
+      <span className="gamebox-body">
+        <img className="gamebox-img" src="assets/desk/game-console.webp" alt="" draggable="false"/>
+        <span className="gamebox-glow" aria-hidden="true"/>
+        {/* paper tag on a thread, tied to the console's right side */}
+        <svg className="gamebox-tag" viewBox="0 0 150 84" aria-hidden="true">
+          <g filter="url(#wobble)" stroke={ink} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* thread from the console's side down to the tag's eyelet */}
+            <path d="M 2 22 Q 16 26 24 38 Q 30 48 40 54" strokeWidth="1"/>
+            <g transform="rotate(-6 92 56)">
+              <path d="M 30 56 L 46 36 L 146 36 L 146 76 L 46 76 Z" fill="#ece2c8" strokeWidth="1.4"/>
+              <path d="M 120 38 L 144 38 L 144 74 L 126 74 Z" fill="url(#hatch1)" opacity=".35" stroke="none"/>
+              <circle cx="41" cy="56" r="3" fill="#ece2c8" strokeWidth="1"/>
+              <line x1="58" y1="70" x2="138" y2="70" strokeWidth=".5" opacity=".55"/>
+            </g>
+          </g>
+          <text className="gamebox-tag-text" x="98" y="61" textAnchor="middle" transform="rotate(-6 92 56)"
+                fill={ink}>{T.gameTag[lang]}</text>
+        </svg>
+        {/* phone: same thread start (right edge, low), but the tag hangs straight down over the
+            desk's front edge, tilted a few degrees by gravity */}
+        <svg className="gamebox-tag-m" viewBox="0 0 92 60" aria-hidden="true">
+          <g filter="url(#wobble)" stroke={ink} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M 2 1 Q 6 12 6 24 Q 6 31 8 34.5" strokeWidth=".9"/>
+            <g transform="rotate(5 8 37)">
+              <path d="M 1 37 L 9 28 L 90 28 L 90 46 L 9 46 Z" fill="#ece2c8" strokeWidth="1.2"/>
+              <path d="M 74 29 L 89 29 L 89 45 L 80 45 Z" fill="url(#hatch1)" opacity=".35" stroke="none"/>
+              <circle cx="8" cy="37" r="2.2" fill="#ece2c8" strokeWidth=".9"/>
+            </g>
+          </g>
+          <text className="gamebox-tag-text" x="50" y="41.4" textAnchor="middle" transform="rotate(5 8 37)"
+                fill={ink}>{T.gameTag[lang]}</text>
+        </svg>
+      </span>
+    </a>
+  );
+}
+
+window.GameConsole = GameConsole;
 window.DeskLine = DeskLine;
 window.Globe = Globe;
 window.HeroDesk = HeroDesk;

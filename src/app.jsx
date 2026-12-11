@@ -1,6 +1,6 @@
 // app.jsx — root app; orchestrates scene states, lamp, drawer, cards, pages, tweaks
 const { Lamp, DeskLine, Book, Mug, Pen, Inkwell, PlateTitle, CornerOrnaments, Dust,
-        DrawerClosed, DrawerOverlay, Cards, PageLayer, Tweaks, LangToggle, Globe, HeroDesk } = window;
+        DrawerClosed, DrawerOverlay, Cards, PageLayer, Tweaks, LangToggle, Globe, HeroDesk, GameConsole } = window;
 
 const DEFAULT_TWEAKS = /*EDITMODE-BEGIN*/{
   "hue": 38,
@@ -97,6 +97,7 @@ function App() {
           <DeskLine/>
           <Book onOpen={goToMap}/>
           <Mug/>
+          <GameConsole/>
           <Pen/>
           <Inkwell/>
           <Lamp on={lampOn} onToggle={toggleLamp}/>
