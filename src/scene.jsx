@@ -58,25 +58,10 @@ function Mug() {
   return (
     <div className="mug" aria-hidden="true">
       <svg className="mug-svg" viewBox="0 0 140 160">
-      <g filter="url(#wobble)">
-        {/* handle */}
-        <path d="M 100 62 Q 130 64 130 96 Q 130 120 102 120"
-              fill="none" stroke="#2e1e10" strokeWidth="2.4"/>
-        <path d="M 100 70 Q 120 72 120 96 Q 120 112 102 112"
-              fill="none" stroke="#2e1e10" strokeWidth="1.2"/>
-        {/* body */}
-        <path d="M 18 50 L 108 50 L 104 146 Q 104 154 92 154 L 34 154 Q 22 154 22 146 Z"
-              fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.6"/>
-        {/* stippled shading on side */}
-        <path d="M 68 56 L 104 56 L 102 146 Q 102 152 92 152 L 76 152 Z"
-              fill="url(#stipple2)" opacity=".55"/>
-        {/* vertical hatch on right */}
-        <path d="M 88 58 L 104 58 L 102 148 L 90 148 Z"
-              fill="url(#hatchVert)" opacity=".45"/>
-        {/* top rim */}
-        <ellipse cx="63" cy="50" rx="45" ry="6" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <ellipse cx="63" cy="50" rx="41" ry="3.5" fill="url(#hatch2)" opacity=".7"/>
-      </g>
+      {/* body: redrawn in the handheld's engraving style (Flow Nano Banana 3, white keyed out);
+          sits in the same box the old vector mug used, so desk placement is unchanged */}
+      <image href="assets/desk/mug.webp" x="16" y="42" width="116" height="112"
+             preserveAspectRatio="xMidYMax meet"/>
       {/* steam — wobbly ink curls */}
       <g filter="url(#wobbleHeavy)" opacity=".6">
         <path d="M 40 42 Q 45 28 38 18 Q 32 6 40 -6"
