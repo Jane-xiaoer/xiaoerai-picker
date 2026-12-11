@@ -129,7 +129,7 @@ function PlateTitle({ lampOn, drawerOpen }) {
   const stateEn = lampOn ? 'LIT' : 'UNLIT';
   const stateZh = lampOn ? '灯光' : '未点燃';
   return (
-    <div className="plate-title">
+    <div className={`plate-title ${drawerOpen ? 'over-drawer' : ''}`}>
       <div className="plate-eyebrow">— FOLIO OF CURIOSITIES · 珍奇收藏集 —</div>
       <div className="orn-row top">
         <span className="orn-rule"/>
