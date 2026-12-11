@@ -88,81 +88,61 @@ function Lamp({ on, onToggle }) {
   return (
     <div className="lamp-holder">
       <svg viewBox="0 0 260 520">
-        {/* ===== shade (trapezoid banker-style) with hatching for volume ===== */}
-        <g filter="url(#wobble)">
-          {/* shade shadow side (hatched) */}
-          <path d="M 30 40 L 230 40 L 210 150 L 50 150 Z" fill={on ? '#ece2c8' : 'url(#hatch2)'}/>
-          {/* cross-hatching on left and right sides for volume */}
-          <path d="M 30 40 L 230 40 L 222 82 L 38 82 Z" fill="url(#hatchHoriz)" opacity=".3"/>
-          <path d="M 38 82 L 222 82 L 210 150 L 50 150 Z" fill="url(#hatch2)" opacity={on ? .25 : .6}/>
-          {/* inside rim shows glow when on */}
-          {on && (
-            <path d="M 50 150 L 210 150 L 202 160 L 58 160 Z"
-                  fill="hsla(var(--lamp-hue), 70%, 60%, calc(.7 * var(--lamp-intensity)))"/>
-          )}
-          {/* shade outline */}
-          <path d="M 30 40 L 230 40 L 210 150 L 50 150 Z" fill="none" stroke={ink} strokeWidth="1.8" strokeLinejoin="round"/>
-          {/* trim lines */}
-          <line x1="30" y1="46" x2="230" y2="46" stroke={ink} strokeWidth="1"/>
-          <line x1="34" y1="52" x2="226" y2="52" stroke={ink} strokeWidth=".6" opacity=".6"/>
-          <line x1="50" y1="144" x2="210" y2="144" stroke={ink} strokeWidth="1"/>
-          <line x1="52" y1="148" x2="208" y2="148" stroke={ink} strokeWidth=".6" opacity=".6"/>
-          {/* top cap */}
-          <ellipse cx="130" cy="40" rx="18" ry="4" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
-          <ellipse cx="130" cy="40" rx="12" ry="2.5" fill="url(#hatch2)"/>
-        </g>
+        <defs>
+          <filter id="lampSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="lampSoftS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <linearGradient id="lampBell" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="rgb(255,214,140)" stopOpacity=".5"/>
+            <stop offset=".45" stopColor="rgb(255,214,140)" stopOpacity=".16"/>
+            <stop offset="1" stopColor="rgb(255,214,140)" stopOpacity=".06"/>
+          </linearGradient>
+        </defs>
 
-        {/* ===== light beams removed — lamp-on shows as brighter warmer paper halo instead ===== */}
-
-        {/* ===== neck / rod with hatching — extends down into the base disc so they physically meet ===== */}
-        <g filter="url(#wobble)">
-          <rect x="124" y="150" width="12" height="298" fill="#ece2c8" stroke={ink} strokeWidth="1.3"/>
-          <rect x="126" y="150" width="10" height="298" fill="url(#hatch1)" opacity=".45"/>
-          {/* decorative rings */}
-          {[180, 240, 300, 360].map(y => (
-            <g key={y}>
-              <rect x="118" y={y} width="24" height="7" fill="#ece2c8" stroke={ink} strokeWidth="1.1"/>
-              <rect x="120" y={y+1} width="20" height="2" fill="url(#hatch1)" opacity=".5"/>
-            </g>
-          ))}
-          {/* collar at top of rod */}
-          <rect x="118" y="150" width="24" height="14" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
-          <rect x="120" y="155" width="20" height="4" fill="url(#hatch1)" opacity=".5"/>
-          {/* collar at bottom of rod (seats into base disc) */}
-          <rect x="118" y="430" width="24" height="14" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
-          <rect x="120" y="433" width="20" height="4" fill="url(#hatch1)" opacity=".5"/>
+        {/* ===== light (behind the line art, lit only): soft bell of light opening down from the
+             shade mouth, a faint spill above the shade and a small warm pool on the desk.
+             No rays, no star flare. ===== */}
+        <g className="lamp-light" style={{ opacity: on ? 1 : 0 }}>
+          <path d="M 70 112 L 190 112 L 246 486 L 14 486 Z" fill="url(#lampBell)" filter="url(#lampSoft)"/>
+          <ellipse cx="130" cy="6" rx="52" ry="10" fill="rgb(255,214,140)" opacity=".12" filter="url(#lampSoft)"/>
+          <ellipse cx="130" cy="489" rx="100" ry="10" fill="rgb(255,206,128)" opacity=".38" filter="url(#lampSoft)"/>
         </g>
+        {/* contact shadow: grounds the base on the desk line (a touch darker when lit) */}
+        <ellipse className="lamp-contact" cx="130.4" cy="489.5" rx="56" ry="3" fill="#3a2614"
+                 opacity={on ? .38 : .28} filter="url(#lampSoftS)"/>
 
-        {/* ===== base (heavy weighted disc) ===== */}
-        <g filter="url(#wobble)">
-          <ellipse cx="130" cy="475" rx="94" ry="18" fill="#ece2c8" stroke={ink} strokeWidth="1.6"/>
-          <ellipse cx="130" cy="475" rx="94" ry="18" fill="url(#hatch2)" opacity=".4"/>
-          <rect x="60" y="448" width="140" height="22" fill="#ece2c8" stroke={ink} strokeWidth="1.4"/>
-          <rect x="62" y="450" width="136" height="18" fill="url(#hatch2)" opacity=".35"/>
-          <ellipse cx="130" cy="450" rx="70" ry="8" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
-          <ellipse cx="130" cy="450" rx="66" ry="5" fill="url(#hatch1)" opacity=".5"/>
-          {/* cast shadow ellipse on desk */}
-          <ellipse cx="130" cy="498" rx="110" ry="8" fill="url(#stipple2)" opacity=".35"/>
-        </g>
+        {/* ===== lamp body: redrawn in the game-console engraving style.
+             Two pixel-aligned images (lamp-on = lamp-off + warm lining and a lightened shade,
+             composited from the same pixels), cross-faded so the body never shifts.
+             Base bottom sits on the desk line (y≈490). ===== */}
+        <image className="lamp-img" href="assets/desk/lamp-off.webp"
+               x="22.7" y="0" width="214.8" height="490" preserveAspectRatio="xMidYMax meet"
+               style={{ opacity: on ? 0 : 1 }}/>
+        <image className="lamp-img" href="assets/desk/lamp-on.webp"
+               x="22.7" y="0" width="214.8" height="490" preserveAspectRatio="xMidYMax meet"
+               style={{ opacity: on ? 1 : 0 }}/>
 
         {/* ===== pull cord ===== */}
-        <g transform={`translate(196, 150)`}>
-          <line x1="0" y1="0" x2="0" y2={100 + pull} stroke={ink} strokeWidth="1" filter="url(#wobble)"/>
+        {/* the chain leaves the socket switch inside the shade, runs out under the front rim,
+             then drops; the olive bob still ends at the old height (inside the unchanged
+             .pull-cord hit area) */}
+        <line x1="141" y1="113" x2="190" y2="116" stroke="#6b5034" strokeWidth="1.6" strokeLinecap="round"/>
+        <g transform={`translate(190, 116)`}>
+          {/* no wobble filter here: a perfectly vertical line has a zero-width bbox, so the filter
+               region collapses and the line was never painted (only the beads showed) */}
+          <line x1="0" y1="0" x2="0" y2={132 + pull} stroke={ink} strokeWidth="1.1"/>
           {/* beads */}
           {Array.from({ length: 10 }).map((_, i) => (
             <circle key={i} cx="0"
-                    cy={10 + i * 10 + pull * (i / 10)}
-                    r="1.8" fill="#ece2c8" stroke={ink} strokeWidth=".8"/>
+                    cy={10 + i * 13 + pull * (i / 10)}
+                    r="1.7" fill="#6b5034" stroke={ink} strokeWidth=".9"/>
           ))}
-          {/* tassel */}
-          <g transform={`translate(0, ${108 + pull})`} filter="url(#wobble)">
-            <rect x="-5" y="0" width="10" height="20" fill="#ece2c8" stroke={ink} strokeWidth="1"/>
-            <line x1="-5" y1="6" x2="5" y2="6" stroke={ink} strokeWidth=".6"/>
-            <line x1="-5" y1="14" x2="5" y2="14" stroke={ink} strokeWidth=".6"/>
-            <path d="M -7 20 L 7 20 L 5 36 L -5 36 Z" fill="#ece2c8" stroke={ink} strokeWidth="1"/>
-            <line x1="-3" y1="22" x2="-3" y2="36" stroke={ink} strokeWidth=".5"/>
-            <line x1="0" y1="22" x2="0" y2="38" stroke={ink} strokeWidth=".5"/>
-            <line x1="3" y1="22" x2="3" y2="36" stroke={ink} strokeWidth=".5"/>
+          {/* olive-shaped turned bob, like the lamp's own turned parts */}
+          <g transform={`translate(0, ${140 + pull})`} filter="url(#wobble)">
+            <circle cx="0" cy="1.5" r="2.2" fill="#ece2c8" stroke={ink} strokeWidth="1"/>
+            <ellipse cx="0" cy="15" rx="5.5" ry="11" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
+            <path d="M -4.6 10 Q 0 11.6 4.6 10" fill="none" stroke={ink} strokeWidth=".8"/>
+            <path d="M -4.6 20 Q 0 21.6 4.6 20" fill="none" stroke={ink} strokeWidth=".8"/>
+            <path d="M 2.5 7 Q 4 15 2.5 23" fill="none" stroke={ink} strokeWidth=".5" opacity=".6"/>
           </g>
         </g>
       </svg>

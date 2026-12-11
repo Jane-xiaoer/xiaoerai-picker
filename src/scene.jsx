@@ -35,20 +35,11 @@ function Book({ onOpen }) {
         <span className="gc-name">{window.T.story[lang]} <span className="gc-arrow">↗</span></span>
       </div>
       <svg className="book-svg" viewBox="0 0 260 70">
-      <g filter="url(#wobble)">
-        {/* stacked books */}
-        <rect x="10" y="36" width="240" height="22" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="12" y="38" width="236" height="18" fill="url(#hatch1)" opacity=".4"/>
-        <rect x="6" y="18" width="220" height="18" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="8" y="20" width="216" height="14" fill="url(#hatch2)" opacity=".35"/>
-        <rect x="22" y="0" width="180" height="20" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <rect x="24" y="2" width="176" height="16" fill="url(#hatch1)" opacity=".3"/>
-        {/* spine details */}
-        <line x1="30" y1="8" x2="194" y2="8" stroke="#2e1e10" strokeWidth=".6"/>
-        <line x1="40" y1="12" x2="184" y2="12" stroke="#2e1e10" strokeWidth=".4" opacity=".6"/>
-        <line x1="20" y1="26" x2="210" y2="26" stroke="#2e1e10" strokeWidth=".6"/>
-        <line x1="20" y1="44" x2="248" y2="44" stroke="#2e1e10" strokeWidth=".6"/>
-      </g>
+        {/* stacked books: redrawn in the game-console engraving style (assets/desk/books.webp).
+            Bottom edge stays at y=58 like the old drawing so the stack sits on the desk exactly
+            where it did; the taller art overflows upward (svg overflow:visible). */}
+        <image href="assets/desk/books.webp" x="4" y="-46.6" width="236" height="104.6"
+               preserveAspectRatio="xMidYMax meet"/>
       </svg>
     </div>
   );
@@ -58,25 +49,10 @@ function Mug() {
   return (
     <div className="mug" aria-hidden="true">
       <svg className="mug-svg" viewBox="0 0 140 160">
-      <g filter="url(#wobble)">
-        {/* handle */}
-        <path d="M 100 62 Q 130 64 130 96 Q 130 120 102 120"
-              fill="none" stroke="#2e1e10" strokeWidth="2.4"/>
-        <path d="M 100 70 Q 120 72 120 96 Q 120 112 102 112"
-              fill="none" stroke="#2e1e10" strokeWidth="1.2"/>
-        {/* body */}
-        <path d="M 18 50 L 108 50 L 104 146 Q 104 154 92 154 L 34 154 Q 22 154 22 146 Z"
-              fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.6"/>
-        {/* stippled shading on side */}
-        <path d="M 68 56 L 104 56 L 102 146 Q 102 152 92 152 L 76 152 Z"
-              fill="url(#stipple2)" opacity=".55"/>
-        {/* vertical hatch on right */}
-        <path d="M 88 58 L 104 58 L 102 148 L 90 148 Z"
-              fill="url(#hatchVert)" opacity=".45"/>
-        {/* top rim */}
-        <ellipse cx="63" cy="50" rx="45" ry="6" fill="#ece2c8" stroke="#2e1e10" strokeWidth="1.4"/>
-        <ellipse cx="63" cy="50" rx="41" ry="3.5" fill="url(#hatch2)" opacity=".7"/>
-      </g>
+      {/* body: redrawn in the handheld's engraving style (Flow Nano Banana 3, white keyed out);
+          sits in the same box the old vector mug used, so desk placement is unchanged */}
+      <image href="assets/desk/mug.webp" x="16" y="42" width="116" height="112"
+             preserveAspectRatio="xMidYMax meet"/>
       {/* steam — wobbly ink curls */}
       <g filter="url(#wobbleHeavy)" opacity=".6">
         <path d="M 40 42 Q 45 28 38 18 Q 32 6 40 -6"
@@ -153,7 +129,7 @@ function PlateTitle({ lampOn, drawerOpen }) {
   const stateEn = lampOn ? 'LIT' : 'UNLIT';
   const stateZh = lampOn ? '灯光' : '未点燃';
   return (
-    <div className="plate-title">
+    <div className={`plate-title ${drawerOpen ? 'over-drawer' : ''}`}>
       <div className="plate-eyebrow">— FOLIO OF CURIOSITIES · 珍奇收藏集 —</div>
       <div className="orn-row top">
         <span className="orn-rule"/>

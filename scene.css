@@ -213,6 +213,8 @@ html, body {
   transition: filter 1.4s ease;
 }
 .lamp-holder svg { overflow: visible; display: block; width:100%; height:100%; }
+.lamp-holder .lamp-img, .lamp-holder .lamp-light { transition: opacity 1.2s ease; }
+.lamp-holder .lamp-contact { mix-blend-mode: multiply; transition: opacity 1.2s ease; }
 
 .pull-cord {
   position: absolute;
@@ -361,9 +363,90 @@ html, body {
   position: relative;
   width: 100%; height: 100%;
 }
+/* the redrawn drawer has a thick engraved frame: sit it below the plate title so the
+   title and its rules never cross the frame (desktop +44px, phones +48px and a bit shorter) */
+.drawer-overlay { top: calc(50% + 44px); }
+/* with the drawer open the plate title sits on the blurred desk: give it a feathered paper ground */
+.plate-title::before {
+  content: ""; opacity: 0; transition: opacity 1.2s ease; position: absolute; z-index: -1;
+  left: 50%; top: 50%; width: min(624px, 100vw); height: calc(100% + 24px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,230,205,.7) 55%, rgba(240,230,205,0) 100%);
+  pointer-events: none;
+}
+.plate-title.over-drawer::before { opacity: 1; }
+/* desk item labels (book / map / game) would ghost through behind the title while the drawer is open */
+.room-scene .gc-eyebrow, .room-scene .gc-name { transition: opacity .9s ease; }
+.room-scene.view-drawer .gc-eyebrow, .room-scene.view-drawer .gc-name,
+.room-scene.view-card .gc-eyebrow, .room-scene.view-card .gc-name { opacity: 0; }
 .drawer-box .drawer-svg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
+}
+/* redrawn interior: 9-slice so the frame keeps its thickness while the box stretches.
+   Desktop uses the landscape art (drawer-inside.webp, 1000×765), phones a portrait one
+   (drawer-inside-tall.webp, 700×1045) so the edges are never stretched far along one axis.
+   --dw-s*: slice in source px; --dw-i*: frame inner edge in source px; --dw-k: source px → CSS px. */
+.drawer-box {
+  --dw-k: .4; --dw-plank: 20px;
+  --dw-img: url("assets/desk/drawer-inside.webp");
+  --dw-st: 183; --dw-sr: 184; --dw-sb: 139; --dw-sl: 183;
+  --dw-it: 110; --dw-ir: 114; --dw-ib: 65; --dw-il: 110;
+  --dw-lt: 110; --dw-lr: 116; --dw-lb: 112; --dw-ll: 112;   /* lining (floor) edge, source px */
+}
+.drawer-box .dw-art {
+  position: absolute; inset: 0;
+  border-style: solid; border-color: transparent;
+  border-width: calc(var(--dw-st) * var(--dw-k) * 1px) calc(var(--dw-sr) * var(--dw-k) * 1px)
+                calc(var(--dw-sb) * var(--dw-k) * 1px) calc(var(--dw-sl) * var(--dw-k) * 1px);
+  border-image-source: var(--dw-img);
+  border-image-slice: var(--dw-st) var(--dw-sr) var(--dw-sb) var(--dw-sl) fill;
+  border-image-width: 1;
+  border-image-repeat: stretch;
+}
+/* one even engraved weave over the whole floor (CSS, so the 9-slice stretch never distorts it) */
+.drawer-box .dw-weave {
+  position: absolute;
+  top: calc(var(--dw-lt) * var(--dw-k) * 1px); right: calc(var(--dw-lr) * var(--dw-k) * 1px);
+  bottom: calc(var(--dw-lb) * var(--dw-k) * 1px); left: calc(var(--dw-ll) * var(--dw-k) * 1px);
+  background:
+    repeating-linear-gradient(135deg, rgba(74,48,22,.1) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(45deg, rgba(74,48,22,.045) 0 1px, transparent 1px 7px);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.drawer-box .dw-plank { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; }
+/* give the divider a little thickness: lit top edge + a narrow cast shadow on the lining */
+.drawer-box .dw-plank-v { box-shadow: inset 2px 0 0 rgba(255,246,222,.75), 3px 0 3px -1px rgba(70,46,22,.32); }
+.drawer-box .dw-plank-h { box-shadow: inset 0 2px 0 rgba(255,246,222,.75), 0 3px 3px -1px rgba(70,46,22,.32); }
+.drawer-box .dw-plank-v {
+  background-image: url("assets/desk/drawer-plank-v.webp");
+  left: calc(50% - var(--dw-plank) / 2); width: var(--dw-plank);
+  top: calc(var(--dw-it) * var(--dw-k) * 1px); bottom: calc(var(--dw-ib) * var(--dw-k) * 1px);
+}
+.drawer-box .dw-plank-h {
+  background-image: url("assets/desk/drawer-plank-h.webp");
+  top: calc(50% - var(--dw-plank) / 2); height: var(--dw-plank);
+  left: calc(var(--dw-il) * var(--dw-k) * 1px); right: calc(var(--dw-ir) * var(--dw-k) * 1px);
+}
+.drawer-box .dw-num {
+  position: absolute; font-family: 'IM Fell English', 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 22px; line-height: 1; color: #2e1e10; opacity: .35;
+}
+.drawer-box .dw-num-1, .drawer-box .dw-num-2 { top: calc(var(--dw-st) * var(--dw-k) * 1px + 16px); }
+.drawer-box .dw-num-3, .drawer-box .dw-num-4 { bottom: calc(var(--dw-sb) * var(--dw-k) * 1px + 16px); }
+.drawer-box .dw-num-1, .drawer-box .dw-num-3 { left: calc(var(--dw-sl) * var(--dw-k) * 1px + 22px); }
+.drawer-box .dw-num-2, .drawer-box .dw-num-4 { right: calc(var(--dw-sr) * var(--dw-k) * 1px + 22px); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .drawer-box {
+    --dw-k: .2; --dw-plank: 12px;
+    --dw-img: url("assets/desk/drawer-inside-tall.webp");
+    --dw-st: 131; --dw-sr: 111; --dw-sb: 131; --dw-sl: 114;
+    --dw-it: 63; --dw-ir: 57; --dw-ib: 64; --dw-il: 59;
+    --dw-lt: 117; --dw-lr: 97; --dw-lb: 116; --dw-ll: 101;
+  }
+  .drawer-box .dw-num { font-size: 15px; }
+  .drawer-overlay { top: calc(50% + 48px); height: min(680px, 76%); }
 }
 
 /* ==================== cards ==================== */
