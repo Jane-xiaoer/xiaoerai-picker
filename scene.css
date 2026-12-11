@@ -213,6 +213,8 @@ html, body {
   transition: filter 1.4s ease;
 }
 .lamp-holder svg { overflow: visible; display: block; width:100%; height:100%; }
+.lamp-holder .lamp-img, .lamp-holder .lamp-light { transition: opacity 1.2s ease; }
+.lamp-holder .lamp-contact { mix-blend-mode: multiply; transition: opacity 1.2s ease; }
 
 .pull-cord {
   position: absolute;
