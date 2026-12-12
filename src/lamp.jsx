@@ -82,12 +82,12 @@ function Lamp({ on, onToggle }) {
 
   // visual pull = active drag + idle wiggle (only when off & not pulling).
   // Clamp to ≥0 so the cord never floats upward (un-physical).
-  const pull = Math.max(0, (cordY + (on || pulling ? 0 : wiggle))) * 80;
+  const pull = Math.max(0, (cordY + (on || pulling ? 0 : wiggle))) * 50;
   const ink = '#2e1e10';
 
   return (
     <div className="lamp-holder">
-      <svg viewBox="0 0 260 520">
+      <svg viewBox="0 0 200 340">
         <defs>
           <filter id="lampSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
           <filter id="lampSoftS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
@@ -102,47 +102,47 @@ function Lamp({ on, onToggle }) {
              shade mouth, a faint spill above the shade and a small warm pool on the desk.
              No rays, no star flare. ===== */}
         <g className="lamp-light" style={{ opacity: on ? 1 : 0 }}>
-          <path d="M 70 112 L 190 112 L 246 486 L 14 486 Z" fill="url(#lampBell)" filter="url(#lampSoft)"/>
-          <ellipse cx="130" cy="6" rx="52" ry="10" fill="rgb(255,214,140)" opacity=".12" filter="url(#lampSoft)"/>
-          <ellipse cx="130" cy="489" rx="100" ry="10" fill="rgb(255,206,128)" opacity=".38" filter="url(#lampSoft)"/>
+          <path d="M 26 150 L 174 150 L 206 328 L -6 328 Z" fill="url(#lampBell)" filter="url(#lampSoft)"/>
+          <ellipse cx="100" cy="20" rx="44" ry="8" fill="rgb(255,214,140)" opacity=".12" filter="url(#lampSoft)"/>
+          <ellipse cx="100" cy="330" rx="84" ry="8" fill="rgb(255,206,128)" opacity=".38" filter="url(#lampSoft)"/>
         </g>
         {/* contact shadow: grounds the base on the desk line (a touch darker when lit) */}
-        <ellipse className="lamp-contact" cx="130.4" cy="489.5" rx="56" ry="3" fill="#3a2614"
+        <ellipse className="lamp-contact" cx="100" cy="329.5" rx="47" ry="2.6" fill="#3a2614"
                  opacity={on ? .38 : .28} filter="url(#lampSoftS)"/>
 
         {/* ===== lamp body: redrawn in the game-console engraving style.
              Two pixel-aligned images (lamp-on = lamp-off + warm lining and a lightened shade,
              composited from the same pixels), cross-faded so the body never shifts.
-             Base bottom sits on the desk line (y≈490). ===== */}
+             Desk-lamp proportions (Jane 12-11: 「台灯高了 桌子上没这么高的」): about 1.4× the
+             game console's height. Base bottom sits on the desk line (y=330). ===== */}
         <image className="lamp-img" href="assets/desk/lamp-off.webp"
-               x="22.7" y="0" width="214.8" height="490" preserveAspectRatio="xMidYMax meet"
+               x="16" y="20" width="168" height="310" preserveAspectRatio="xMidYMax meet"
                style={{ opacity: on ? 0 : 1 }}/>
         <image className="lamp-img" href="assets/desk/lamp-on.webp"
-               x="22.7" y="0" width="214.8" height="490" preserveAspectRatio="xMidYMax meet"
+               x="16" y="20" width="168" height="310" preserveAspectRatio="xMidYMax meet"
                style={{ opacity: on ? 1 : 0 }}/>
 
         {/* ===== pull cord ===== */}
-        {/* the chain leaves the socket switch inside the shade, runs out under the front rim,
-             then drops; the olive bob still ends at the old height (inside the unchanged
-             .pull-cord hit area) */}
-        <line x1="141" y1="113" x2="190" y2="116" stroke="#6b5034" strokeWidth="1.6" strokeLinecap="round"/>
-        <g transform={`translate(190, 116)`}>
+        {/* the chain leaves the socket switch inside the shade, runs out under the rim and hangs
+             beside the column, just clear of the base; the olive bob sits inside the .pull-cord hit area */}
+        <line x1="113" y1="142" x2="140" y2="152" stroke="#6b5034" strokeWidth="1.4" strokeLinecap="round"/>
+        <g transform={`translate(140, 152)`}>
           {/* no wobble filter here: a perfectly vertical line has a zero-width bbox, so the filter
                region collapses and the line was never painted (only the beads showed) */}
-          <line x1="0" y1="0" x2="0" y2={132 + pull} stroke={ink} strokeWidth="1.1"/>
+          <line x1="0" y1="0" x2="0" y2={84 + pull} stroke={ink} strokeWidth="1.1"/>
           {/* beads */}
-          {Array.from({ length: 10 }).map((_, i) => (
+          {Array.from({ length: 8 }).map((_, i) => (
             <circle key={i} cx="0"
-                    cy={10 + i * 13 + pull * (i / 10)}
-                    r="1.7" fill="#6b5034" stroke={ink} strokeWidth=".9"/>
+                    cy={8 + i * 9.5 + pull * (i / 8)}
+                    r="1.35" fill="#6b5034" stroke={ink} strokeWidth=".8"/>
           ))}
           {/* olive-shaped turned bob, like the lamp's own turned parts */}
-          <g transform={`translate(0, ${140 + pull})`} filter="url(#wobble)">
-            <circle cx="0" cy="1.5" r="2.2" fill="#ece2c8" stroke={ink} strokeWidth="1"/>
-            <ellipse cx="0" cy="15" rx="5.5" ry="11" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
-            <path d="M -4.6 10 Q 0 11.6 4.6 10" fill="none" stroke={ink} strokeWidth=".8"/>
-            <path d="M -4.6 20 Q 0 21.6 4.6 20" fill="none" stroke={ink} strokeWidth=".8"/>
-            <path d="M 2.5 7 Q 4 15 2.5 23" fill="none" stroke={ink} strokeWidth=".5" opacity=".6"/>
+          <g transform={`translate(0, ${84 + pull})`} filter="url(#wobble)">
+            <circle cx="0" cy="1.5" r="2" fill="#ece2c8" stroke={ink} strokeWidth="1"/>
+            <ellipse cx="0" cy="13.5" rx="5" ry="10" fill="#ece2c8" stroke={ink} strokeWidth="1.2"/>
+            <path d="M -4.2 9 Q 0 10.5 4.2 9" fill="none" stroke={ink} strokeWidth=".8"/>
+            <path d="M -4.2 18 Q 0 19.5 4.2 18" fill="none" stroke={ink} strokeWidth=".8"/>
+            <path d="M 2.3 6.5 Q 3.6 13.5 2.3 21" fill="none" stroke={ink} strokeWidth=".5" opacity=".6"/>
           </g>
         </g>
       </svg>
