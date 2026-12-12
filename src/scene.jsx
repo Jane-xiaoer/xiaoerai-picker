@@ -282,7 +282,7 @@ function HeroDesk({ onStory, onWorld }) {
 // Art: Flow Nano Banana 3 with the desk objects as style ref, white keyed out (assets/desk/).
 // Invite-to-click, kept quiet: the screen breathes a soft warm glow (opacity only) and a
 // paper tag tied to it says 点我玩游戏. No rays, no bouncing.
-const GAME_URL = 'https://xiaoer-game.vercel.app/';
+const GAME_URL = 'https://game.xiaoerai.xyz/';
 function GameConsole() {
   const lang = window.useLang();
   const T = window.T;
